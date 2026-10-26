@@ -52,6 +52,9 @@ func main() {
 ## ⚠️ Common Pitfalls (The "Gotchas")
 
 - **String Indexing Returns Bytes, Not Characters:** Indexing a string directly (`s[0]`) returns a `byte` (`uint8`), not a character or `rune`. If a string contains multi-byte UTF-8 characters (like emojis, non-Latin alphabets, or special symbols), indexing splits the byte sequence and returns an incomplete byte fragment. Use `for _, r := range s` or convert the string to `[]rune(s)` to safely inspect Unicode code points.
+- **String Slicing Uses Byte Offsets:** Slicing expressions (`s[low:high]`) operate on byte offsets, not runes. Slicing through a multi-byte UTF-8 code point produces malformed character fragments. Use functions from `strings` or `unicode/utf8` packages when slicing non-ASCII text.
+- **`len()` Returns Byte Count, Not Character Count:** Calling `len(s)` returns the number of bytes in the string, not the number of runes. Multi-byte characters take up to 4 bytes in UTF-8, so `len("Hello 🌞")` evaluates to 10, not 7.
+- **Integer to String Type Conversion Trap:** Calling `string(x)` on an integer (e.g. `string(65)`) does not format the number as `"65"`; it converts the integer to its Unicode code point representation (`"A"`). Starting in Go 1.15, `go vet` flags integer-to-string conversions for types other than `rune` or `byte`. Use `strconv.Itoa(x)` for numeric formatting.
 - **Quotes Are Not Interchangeable:** Writing `'hello'` causes a compile error (`more than one character in rune literal`). Single quotes are strictly reserved for individual runes.
 - **String Immutability and Memory Allocation:** Because strings are immutable, writing `s[0] = 'x'` is a compile error. Concatenating strings repeatedly with `+` inside a tight loop allocates a new string buffer on every iteration. Use `strings.Builder` in production hot paths to avoid heap churn.
 
@@ -64,6 +67,10 @@ func main() {
 ## ⚡ Active Recall Flashcards
 
 What does indexing a string directly (e.g. s[0]) return in Go?::A single byte (uint8), not a rune or character; multi-byte UTF-8 characters will be sliced into raw bytes
+
+What does len(s) return when called on a string in Go?::The number of bytes in the string, not the number of runes or characters
+
+Why does string(65) evaluate to "A" instead of "65" in Go?::string(int) interprets the integer as a Unicode code point, not a decimal string; use strconv.Itoa for numeric formatting
 
 What is the semantic difference between a byte and a rune in Go?::A byte is an alias for uint8 (1 raw byte); a rune is an alias for int32 representing a full Unicode code point (1 to 4 bytes in UTF-8)
 

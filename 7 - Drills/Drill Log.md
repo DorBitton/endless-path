@@ -17,3 +17,4 @@ Append-only. One row per attempt. The AI reads the tail of this file to pick the
 | 2026-09-12 | bash | files-logs | 1 | Delete .log files older than 7 days in $1 with one find, print each, validate directory | PARTIAL | Two separate find runs (list, then delete) instead of -print -delete: what is printed is not guaranteed to be what is deleted |
 | 2026-10-08 | bash | functions | 1 | Check regular file in function, return status, call in if | PARTIAL | Function echoed output instead of pure status return; called bare instead of inside if condition |
 | 2026-10-16 | go | vars-zero | 1 | Probe health check state using zero values, package var, and short declaration | PASS | None |
+| 2026-10-18 | go | numeric-types | 1 | Calculate node CPU metrics with cross-type arithmetic and bool threshold | PARTIAL | Omitted availableCores, skipping int to int64 cross-type conversion |

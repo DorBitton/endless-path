@@ -79,7 +79,9 @@ As you progress through the book, map chapters into atomic notes organized by to
 | `Go Variable Declarations and Zero Values.md` | Chapter 2 | Zero value safety, declaration forms, unused variable rules | Done |
 | `Go Predeclared Numeric and Boolean Types.md` | Chapter 2 | Precision, conversions, overflow, untyped literals | Done |
 | `Go Strings and Runes.md` | Chapter 2 | UTF-8 encoding, rune slices, byte manipulation | Done |
-| `Go Slices and Maps.md` | Chapter 3 | Backing arrays, `append` capacity growth, hash map mechanics, label matching | Next |
+| `Go Arrays.md` | Chapter 3 | Fixed size types, value semantics, compile-time sizing, comparability | Done |
+| `Go Slices.md` | Chapter 3 | Backing arrays, `append` capacity growth, slice header mechanics, clear | In Progress |
+| `Go Maps.md` | Chapter 3 | Hash table mechanics, nil map write panic, comma-ok idiom, sets | Done |
 | `Go Structs and Data Modeling.md` | Chapter 3 | Struct definitions, anonymous structs, JSON tags, k8s object definitions | Backlog |
 | `Go Control Structures and Shadowing Traps.md` | Chapter 4 | `for-range` gotchas, block scope, `err` shadowing in triage scripts | Backlog |
 | `Go Functions and Defer Cleanup.md` | Chapter 5 | Call-by-value, closures, `defer` for mutex/socket/file cleanup | Backlog |

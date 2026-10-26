@@ -61,6 +61,9 @@ graph TD
 ### Step 6: Drills (User + AI, 2 to 3 times a week)
 * Hands-on practice for composition skills (write a script, a unit file, a one-liner) from a blank terminal. The AI generates a fresh task, the user solves it, the AI runs and grades it, and misses become flashcard candidates. Protocol: `7 - Drills/Drill Protocol.md`. Trigger: `/drill` in Claude Code, `drill` in Gemini CLI.
 
+### Step 7: Work Assignments & Project Sprints (User + AI Manager)
+* Real-world cumulative engineering on a local k3s cluster. The AI acts as engineering manager, assigning tickets for `k3s-sentinel`, performing strict PR reviews, and simulating production incidents. Protocol: `8 - Work/Work Protocol.md`. Trigger: `work`.
+
 ---
 
 ## 📂 Vault Structure & Folder Conventions
@@ -74,6 +77,8 @@ graph TD
 | `5 - Templates/` | Standardized Obsidian markdown templates | Used for new notes (`Programming Note.md`, etc.) |
 | `6 - Main notes/` | Permanent, atomic, interconnected knowledge notes | Organized by domain subfolders (e.g. `01 - Processes & Linux Core`, `02 - Security & Permissions`, `03 - Containers & Platform Primitives`, `04 - Systemd & Node Supervision`, `05 - Networking & Web`, `06 - Bash & Shell Scripting`, `07 - Go & Software Engineering`, `08 - Kubernetes & Cloud`). Bash is split one note per drill skill under a hub note `Bash`; see `7 - Drills/Drills - Bash.md` for the mapping |
 | `7 - Drills/` | Hands-on practice: protocol, per-language skill registries, attempt log, solutions | See `7 - Drills/Drill Protocol.md`. Registries are tagged `#review` so the SR plugin schedules them |
+| `8 - Work/` | Real-world project engine: protocol, system architecture, sprint log | See `8 - Work/Work Protocol.md`. Governs the practical sub-repo `projects/k3s-sentinel/` |
+
 
 ---
 

@@ -29,7 +29,7 @@ graph LR
         P --> E["stderr (2)"]
     end
     subgraph Redirection & Pipe
-        O -->|Pipe \| | P2["Next Process (stdin 0)"]
+        O -->|"Pipe |"| P2["Next Process ( ... )"]
         E -->|2>&1| O
         O -->|> or >>| F["Log File on Disk"]
     end
