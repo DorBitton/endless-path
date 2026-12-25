@@ -95,6 +95,54 @@ Append one row to `7 - Drills/Drill Log.md`:
 
 ---
 
+## 🔍 Review Drills (reading AI output)
+
+AI writes more and more of the first draft. The engineer's job moves to catching what is wrong before it ships: a Terraform change that silently replaces a resource, a manifest whose selector matches nothing, Go code that drops an error. AI output fails in a specific way: it is clean, commented, confident, and wrong in one place. Review drills train exactly that: read fast, spot the defect, explain how it fails in production.
+
+### How the user runs one
+1. Type `drill review` plus an area: `go`, `bash`, `k8s`, or `terraform` (e.g. `drill review k8s`).
+2. A snippet appears: 15 to 40 lines, written the way an AI assistant would write it, sometimes as a PR diff.
+3. Read only. No running it, no searching. Time budget: 5 minutes.
+4. Answer in three lines: **the defect** (where), **the mechanism** (what breaks, when, what the user or on-call sees), **the fix** (one line). If the code is correct, answer `ship it`.
+
+### AI Protocol for review drills
+- **Availability:** same rule as writing drills. Defects come only from Unlocked skills with an existing note, and preferably from that note's Gotchas section. An area with no notes (e.g. Terraform today) is not drillable yet.
+- **Exactly one real defect**, or none. About 1 in 5 snippets is correct on purpose, so "always find something" is not a winning strategy. Never plant a second, cosmetic issue as a decoy.
+- **The snippet must look like real AI output:** idiomatic, well named, commented, plausible. The defect must be one an AI assistant actually produces:
+  - a flag, field or API that does not exist (hallucinated) or a removed `apiVersion`
+  - a plausible but wrong default (no resource limits, `latest` tag, missing timeout)
+  - a swallowed or unwrapped error, an unclosed body, a missing `defer`
+  - over-permissive access (wildcard IAM or RBAC, `privileged: true`, secret in plain text)
+  - a cross-reference that does not line up (Service selector vs pod labels, probe port vs container port)
+  - a change with a hidden blast radius (Terraform attribute that forces replacement, `set -e` missing before a destructive command)
+- **Levels:**
+  - **Level 1:** one file, the defect is local to a few lines.
+  - **Level 2:** the defect spans two places that must agree (labels and selector, variable and its use).
+  - **Level 3:** a PR diff where the defect is what is missing, or a "looks wrong but is correct" trap.
+- **Output format, nothing else:**
+
+```
+REVIEW DRILL · <area> · <skill> · Level <n>
+Read first: [[<note>]] · sections: <1 to 3 headings>. Close it before reading the snippet.
+Context: <one sentence: what this code is supposed to do, as the PR author would describe it>
+<snippet in a fenced block>
+Answer: defect / mechanism / fix, or "ship it". 5 minutes, read only.
+```
+
+- **Never hint at the location** before the answer. If asked, repeat the note section only.
+- **Verify with evidence after the answer:** run what can be run (`go vet` / `go test`, `shellcheck`, `kubectl apply --dry-run=server`, `terraform plan`) and show the actual failure, so the mechanism is proven, not asserted.
+- **Grade:**
+  - **PASS:** defect found and the mechanism is right (or correctly said "ship it").
+  - **PARTIAL:** right spot, wrong or vague mechanism; or the defect was found alongside a false alarm.
+  - **FAIL:** defect missed, or a correct snippet was rejected for a wrong reason.
+- **Log** in [[Drill Log]] with the skill slug prefixed `review-` (e.g. `review-k8s-services`). Same promotion and demotion rule as writing drills.
+- **Feed the deck:** each miss proposes one flashcard for the note it came from, same as Step 6.
+
+> [!tip] Rhythm
+> Writing drills keep the hands fluent, review drills keep the eyes sharp. Alternate: one of each per week at minimum.
+
+---
+
 ## 🧭 Rules of the game
 - One drill per invocation. No "one more".
 - The AI never types the solution first. The user does.
