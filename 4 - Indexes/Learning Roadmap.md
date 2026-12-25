@@ -42,7 +42,7 @@ tags:
 > [!note] Order changed on 2026-09-08
 > Containers and Kubernetes come straight after the handbook, the programming phases follow.
 > **Reason:** the target role is Platform Engineer, and a year of operating clusters makes the Go and Kubebuilder phases land better.
-> **Cost:** Go moves out by roughly a year. Unlike Python, none of the container work can be drilled on the Windows work machine unless Docker Desktop or WSL2 is allowed there.
+> **Cost:** Go moves out by roughly a year.
 
 ```mermaid
 graph LR
@@ -122,10 +122,7 @@ graph LR
 > [!example]- Full research behind phases 2 to 4
 > Verdicts on the rejected books, what platform engineer postings ask for, timing and trade-offs: [[Containers and Kubernetes Path Research]].
 
-### Phase 5: Python as glue (drill at work)
-
-> [!tip] Why Python is on the list at all
-> Python runs on the Windows work machine; Bash and systemd drills do not. It is the language that can be practised in a spare ten minutes at work.
+### Phase 5: Python as glue
 
 - 🔥 **Effective Python: 125 Specific Ways to Write Better Python, 3rd Edition** (Brett Slatkin, November 2024, covers Python 3.13)
 	- The gotcha book, produces flashcards.

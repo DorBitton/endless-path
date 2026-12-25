@@ -123,7 +123,6 @@ Timing assumes the current pace (roughly one handbook part per two months, two o
 ## 6. Trade-offs to be honest about
 
 - **Go moves out by roughly a year.** Operators, controllers and most platform tooling are Go. Nothing in the container and Kubernetes blocks needs Go, but the Kubebuilder and Cloud Native Go phase waits.
-- **Nothing here is drillable on the Windows work machine** unless Docker Desktop or a kind cluster is allowed there. Python was scheduled early precisely because it could be practised at work. If work allows WSL2 or Docker Desktop, the `kubectl` drills can move there; if not, all container and Kubernetes practice is evening time.
 - **Book age.** Core Kubernetes, Networking and Kubernetes and Production Kubernetes are 2021 and 2022. They are kept because the internals they explain are stable; treat any tool-specific chapter (Ingress controllers, dashboards) as dated and check the current docs.
 - **Two anchor books shipped in 2026.** Kubernetes in Action 2nd and the CKA guide 2nd are the right editions to buy but have no long-term reviews yet.
 
