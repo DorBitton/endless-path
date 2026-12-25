@@ -27,7 +27,7 @@ Promotion rule: Two consecutive PASS at current level promotes to next level; tw
 | `vars-zero` | Unlocked | Declare typed variables, leverage zero values safely, avoid `:=` shadowing traps across blocks | 1 | [[Go Variable Declarations and Zero Values]] |
 | `numeric-types` | Unlocked | Explicit type conversion, integer overflow awareness, byte vs rune conversions | 1 | [[Go Predeclared Numeric and Boolean Types]] |
 | `strings-runes` | Unlocked | Iterate strings by rune vs byte, slice strings without cutting multi-byte UTF-8 code points | 1 | [[Go Strings and Runes]] |
-| `slices` | Locked | Initialize with `make`, predict `len` vs `cap`, avoid sub-slice memory leaks, append safely | 1 | [[Go Slices]] |
+| `slices` | Unlocked | Initialize with `make`, predict `len` vs `cap`, avoid sub-slice memory leaks, append safely | 1 | [[Go Slices]] |
 | `maps` | Unlocked | Hash map lookups with the `comma ok` idiom, safe deletion, using `map[string]struct{}` as a set | 1 | [[Go Maps]] |
 | `control-flow` | Locked | Four-way `for` loops, loop variable capture in closures, clean multi-case `switch` | 1 | [[Go Control Structures and Shadowing Traps]] |
 | `functions-defer` | Locked | Multiple return values, variadic inputs, `defer` for resource release (files, locks, connections) | 1 | [[Go Functions and Defer Cleanup]] |

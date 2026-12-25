@@ -18,3 +18,4 @@ Append-only. One row per attempt. The AI reads the tail of this file to pick the
 | 2026-10-08 | bash | functions | 1 | Check regular file in function, return status, call in if | PARTIAL | Function echoed output instead of pure status return; called bare instead of inside if condition |
 | 2026-10-16 | go | vars-zero | 1 | Probe health check state using zero values, package var, and short declaration | PASS | None |
 | 2026-10-18 | go | numeric-types | 1 | Calculate node CPU metrics with cross-type arithmetic and bool threshold | PARTIAL | Omitted availableCores, skipping int to int64 cross-type conversion |
+| 2026-10-27 | go | slices | 1 | Pre-allocate string slice with make(0, 4), append 3 items, print len and cap | PASS | None |
