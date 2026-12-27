@@ -143,6 +143,30 @@ Answer: defect / mechanism / fix, or "ship it". 5 minutes, read only.
 
 ---
 
+## ⌨️ Terminal Warm-ups (daily, 5 minutes)
+
+Tool fluency for screen sharing: tmux, Neovim and shell keys done without thinking. Run first thing every study day, before any other drill or build. Registry: [[Drills - Terminal]].
+
+### How the user runs one
+1. Type `warmup` (or `warmup tmux` / `warmup nvim` / `warmup shell`).
+2. A scenario of 5 to 8 steps appears. Do it in the real terminal, no cheat sheet. Type `done`.
+3. The assistant checks the resulting state, grades, logs. Total: 5 minutes.
+
+### AI Protocol for warm-ups
+- **Pick:** rotate tools day to day (read the log). Mix 4 to 7 steps from Unlocked skills, weighted to the last misses, plus exactly 1 step from the next Locked skill (the new item). Unlock it in the registry and set its `Introduced` date.
+- **The new item is the only one taught:** show its key once, in one line, under the scenario as `New today:`. Everything else is recall, never shown before the attempt.
+- **Steps state outcomes, not keys** ("split logs left, shell right"), so recall is tested.
+- **Verify state, not claims:**
+  - tmux: `tmux list-sessions`, `list-windows -a`, `list-panes -a -F '#{session_name}:#{window_index}.#{pane_index} #{pane_width}x#{pane_height} #{window_zoomed_flag} #{pane_active}'`, `show-buffer`.
+  - Neovim: start from a fixture in `/tmp/drill/`, `diff` the saved file against the expected one.
+  - Shell: the step leaves an artifact (a file, a command in history) that can be checked.
+- **Grade:** PASS all steps done; PARTIAL one or two missed or done by mouse or cheat sheet; FAIL more than two. Ask which steps needed a pause or a lookup; those count as misses too.
+- **Log** one row in [[Drill Log]] with lang `term` and skill as the tools touched (e.g. `tmux`), Missed listing the exact keys. Missed keys must reappear in the next warm-up for that tool.
+- **Clean up** sessions and fixtures the scenario created, only after verifying.
+- Under 15 lines of feedback. No flashcards from warm-ups: repetition is the review.
+
+---
+
 ## 🧭 Rules of the game
 - One drill per invocation. No "one more".
 - The AI never types the solution first. The user does.

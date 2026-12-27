@@ -19,3 +19,4 @@ Append-only. One row per attempt. The AI reads the tail of this file to pick the
 | 2026-10-16 | go | vars-zero | 1 | Probe health check state using zero values, package var, and short declaration | PASS | None |
 | 2026-10-18 | go | numeric-types | 1 | Calculate node CPU metrics with cross-type arithmetic and bool threshold | PARTIAL | Omitted availableCores, skipping int to int64 cross-type conversion |
 | 2026-10-27 | go | slices | 1 | Pre-allocate string slice with make(0, 4), append 3 items, print len and cap | PASS | None |
+| 2026-12-27 | term | tmux | 1 | Incident layout: new session from inside, rename window, 3-pane split, copy-mode search and yank, zoom, second window, last-window, switch session, kill session | FAIL | Every step looked up (first warm-up). Keys: Ctrl-b :new -s, Ctrl-b , , Ctrl-b % and ", Ctrl-b [ ?text v y, Ctrl-b z, Ctrl-b c, Ctrl-b Tab, Ctrl-b s or ( ), tmux kill-session -t |
