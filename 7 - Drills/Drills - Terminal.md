@@ -39,7 +39,7 @@ Source of truth for keys: the dotfiles cheat sheets (`help-tmux`, `help-vim`) an
 | Skill (slug) | Status | What mastery looks like | Level | Introduced |
 | :--- | :---: | :--- | :---: | :--- |
 | `nvim-basics` | Unlocked | Modes, save and quit, `hjkl w b 0 $ gg G :N`, `dd yy p o O u Ctrl-r`, `/` `n` `N` | 1 | known |
-| `nvim-text-objects` | Locked | `ciw`, `ci"`, `di(`, `dap`, `yi{` | 1 | |
+| `nvim-text-objects` | Unlocked | `ciw`, `ci"`, `di(`, `dap`, `yi{` | 1 | 2026-12-29 |
 | `nvim-dot-repeat` | Locked | Make one change, repeat it with `.` on the next matches (`n.`) | 1 | |
 | `nvim-substitute` | Locked | `:%s/old/new/g`, with `c` to confirm, on a visual range | 1 | |
 | `nvim-visual-block` | Locked | `Ctrl-v`, insert or delete a column across lines | 1 | |
