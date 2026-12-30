@@ -50,7 +50,7 @@ Source of truth for keys: the dotfiles cheat sheets (`help-tmux`, `help-vim`) an
 
 | Skill (slug) | Status | What mastery looks like | Level | Introduced |
 | :--- | :---: | :--- | :---: | :--- |
-| `shell-history` | Locked | `Ctrl-r` search, `!!`, `Alt-.` last argument | 1 | |
+| `shell-history` | Unlocked | `Ctrl-r` search, `!!`, `Alt-.` last argument | 1 | 2026-12-30 |
 | `shell-line-editing` | Locked | `Ctrl-a`, `Ctrl-e`, `Ctrl-w`, `Ctrl-u`, `Alt-b/f`, `Ctrl-x Ctrl-e` to edit in nvim | 1 | |
 
 Unlock order: one new skill per warm-up day, rotating tool (tmux, then nvim, then shell), taking the first Locked skill in that tool's table. Set `Introduced` to the date it was unlocked.
